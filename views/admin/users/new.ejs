@@ -1,0 +1,26 @@
+<%- include('../../partials/header', { title: 'Add user' }) %>
+<section class="page-header">
+  <a class="button button-text" href="/admin">← Back to dashboard</a>
+  <h1>Create a user</h1>
+</section>
+<section class="card card-form">
+  <form action="/admin/users" method="post" class="form-grid">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <label>
+      <span>Username</span>
+      <input type="text" name="username" required />
+    </label>
+    <label>
+      <span>Password</span>
+      <input type="password" name="password" required />
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" name="isAdmin" />
+      <span>Administrator</span>
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="button button-primary">Create user</button>
+    </div>
+  </form>
+</section>
+<%- include('../../partials/footer') %>

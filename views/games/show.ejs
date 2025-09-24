@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: game.title }) %>
+<section class="page-header">
+  <a class="button button-text" href="/games">← Back to library</a>
+  <h1><%= game.title %></h1>
+  <p class="muted"><%= game.is_ultraviolet ? 'Powered by Ultraviolet proxy' : 'Direct embed' %></p>
+</section>
+<section class="card">
+  <div class="embed-wrapper">
+    <iframe src="/embed/<%= game.id %>" title="<%= game.title %>" allowfullscreen></iframe>
+  </div>
+</section>
+<%- include('../partials/footer') %>

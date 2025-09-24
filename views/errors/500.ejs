@@ -1,0 +1,10 @@
+<%- include('../partials/header', { title: 'Server Error' }) %>
+<section class="card card-centered">
+  <h1>Something went wrong</h1>
+  <p class="muted">An unexpected error occurred. Please try again later.</p>
+  <% if (process.env.NODE_ENV !== 'production' && error) { %>
+    <pre class="stack-trace"><%= error.stack %></pre>
+  <% } %>
+  <a href="/games" class="button button-primary">Back to games</a>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,27 @@
+<%- include('../../partials/header', { title: `Edit ${game.title}` }) %>
+<section class="page-header">
+  <a class="button button-text" href="/admin">← Back to dashboard</a>
+  <h1>Edit game</h1>
+  <p class="muted"><%= game.title %></p>
+</section>
+<section class="card card-form">
+  <form action="/admin/games/<%= game.id %>" method="post" class="form-grid">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <label>
+      <span>Title</span>
+      <input type="text" name="title" value="<%= game.title %>" required />
+    </label>
+    <label>
+      <span>URL</span>
+      <input type="url" name="url" value="<%= game.url %>" required />
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" name="isUltraviolet" <%= game.is_ultraviolet ? 'checked' : '' %> />
+      <span>Use Ultraviolet proxy</span>
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="button button-primary">Save changes</button>
+    </div>
+  </form>
+</section>
+<%- include('../../partials/footer') %>
