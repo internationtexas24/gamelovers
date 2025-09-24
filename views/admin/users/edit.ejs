@@ -1,0 +1,23 @@
+<%- include('../../partials/header', { title: `Edit ${user.username}` }) %>
+<section class="page-header">
+  <a class="button button-text" href="/admin">← Back to dashboard</a>
+  <h1>Edit user</h1>
+  <p class="muted"><%= user.username %></p>
+</section>
+<section class="card card-form">
+  <form action="/admin/users/<%= user.id %>" method="post" class="form-grid">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <label class="checkbox">
+      <input type="checkbox" name="isAdmin" <%= user.is_admin ? 'checked' : '' %> />
+      <span>Administrator</span>
+    </label>
+    <label>
+      <span>New password</span>
+      <input type="password" name="password" placeholder="Leave blank to keep existing" />
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="button button-primary">Save changes</button>
+    </div>
+  </form>
+</section>
+<%- include('../../partials/footer') %>

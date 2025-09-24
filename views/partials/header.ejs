@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= typeof title !== 'undefined' ? `${title} • Game Lovers` : 'Game Lovers' %></title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-logo">🎮</span>
+        <span class="brand-name">Game Lovers</span>
+      </div>
+      <nav class="top-nav">
+        <% if (currentUser) { %>
+          <a href="/games" class="nav-link">Games</a>
+          <% if (currentUser.is_admin) { %>
+            <a href="/admin" class="nav-link">Admin</a>
+          <% } %>
+          <form action="/logout" method="post" class="inline-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <button type="submit" class="button button-text">Logout</button>
+          </form>
+        <% } else { %>
+          <a href="/login" class="button button-primary">Login</a>
+        <% } %>
+      </nav>
+    </header>
+    <main class="container">
+      <% if (flash && flash.length) { %>
+        <div class="flash-messages">
+          <% flash.forEach(message => { %>
+            <div class="flash flash-<%= message.type %>"><%= message.message %></div>
+          <% }) %>
+        </div>
+      <% } %>
